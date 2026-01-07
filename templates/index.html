@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎵 Sistem Rekomendasi Lagu Berdasarkan Mood</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>🎵 Music Recommendation System</h1>
+        <p class="subtitle">Temukan lagu yang cocok dengan mood Anda!</p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="content">
+        <!-- Input Form -->
+        <div class="card form-card">
+          <h2>📝 Pilih Preferensi Musik Anda</h2>
+          <p class="form-description">
+            Pilih mood dan energi Anda, lalu kami akan merekomendasikan lagu
+            yang sempurna untuk Anda!
+          </p>
+
+          <form id="recommendationForm">
+            <div class="form-group">
+              <label for="mood">
+                <span class="emoji">😊</span> Bagaimana Perasaan Anda Hari Ini?
+              </label>
+              <select id="mood" name="mood" required>
+                <option value="">-- Pilih Mood Anda --</option>
+                {% for mood in moods %}
+                <option value="{{ mood }}">
+                  {% if mood == 'Happy' %}😊 Happy (Bahagia) {% elif mood ==
+                  'Sad' %}😢 Sad (Sedih) {% elif mood == 'Relaxed' %}😌 Relaxed
+                  (Santai) {% elif mood == 'Motivated' %}💪 Motivated
+                  (Termotivasi) {% else %}{{ mood }} {% endif %}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="energy">
+                <span class="emoji">⚡</span> Tingkat Energi yang Diinginkan?
+              </label>
+              <select id="energy" name="energy" required>
+                <option value="">-- Pilih Level Energi --</option>
+                {% for energy in energy_levels %}
+                <option value="{{ energy }}">
+                  {% if energy == 'High' %}⚡ High (Tinggi) {% elif energy ==
+                  'Medium' %}🔋 Medium (Sedang) {% elif energy == 'Low' %}🌙 Low
+                  (Rendah) {% else %}{{ energy }} {% endif %}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              🎼 Cari Rekomendasi Lagu
+            </button>
+          </form>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading" style="display: none">
+          <div class="spinner"></div>
+          <p>Sedang mencari lagu terbaik untuk Anda...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results" style="display: none">
+          <div class="card results-card">
+            <h2>🎧 Rekomendasi Lagu untuk Anda</h2>
+            <p id="resultMessage" class="result-message"></p>
+
+            <div id="recommendationsList" class="recommendations-list">
+              <!-- Recommendations will be inserted here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>🎵 Sistem Rekomendasi Lagu Berbasis Mood</p>
+        <p>Content-Based Filtering dengan Cosine Similarity</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
