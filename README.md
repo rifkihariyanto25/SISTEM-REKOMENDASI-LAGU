@@ -1,49 +1,49 @@
-# 🎵 Sistem Rekomendasi Lagu Berdasarkan Mood Pengguna
+# 🎵 Song Recommendation System Based on User Mood
 
-Sistem rekomendasi lagu yang menggunakan **Content-Based Filtering** untuk memberikan rekomendasi lagu berdasarkan mood pengguna yang diinput melalui formulir web.
+A song recommendation system that uses **Content-Based Filtering** to recommend songs based on the mood a user enters through a web form.
 
-## 📋 Fitur Utama
+## 📋 Main Features
 
-- ✅ **Content-Based Filtering**: Menggunakan cosine similarity untuk menghitung kemiripan lagu
-- ✅ **Formulir Input Sederhana**: Hanya 2 input - Mood dan Level Energi
-- ✅ **Filter Ganda**: Filter berdasarkan mood dan energi pengguna
-- ✅ **Responsive Design**: Tampilan yang responsif di berbagai perangkat
-- ✅ **Real-time Statistics**: Menampilkan statistik dataset secara real-time
-- ✅ **Beautiful UI**: Desain modern dengan gradient dan animasi
-- ✅ **No Duplicate Songs**: Sistem memastikan setiap lagu unik dalam hasil rekomendasi
+- ✅ **Content-Based Filtering**: Uses cosine similarity to calculate how similar songs are
+- ✅ **Simple Input Form**: Only 2 inputs, Mood and Energy Level
+- ✅ **Double Filter**: Filters by the user's mood and energy
+- ✅ **Responsive Design**: Responsive layout across devices
+- ✅ **Real-time Statistics**: Displays dataset statistics in real time
+- ✅ **Beautiful UI**: Modern design with gradients and animations
+- ✅ **No Duplicate Songs**: The system ensures every song in the recommendations is unique
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Technologies Used
 
 ### Backend
 
-- **Flask**: Web framework Python
-- **Pandas**: Data manipulation dan analysis
-- **NumPy**: Komputasi numerik
+- **Flask**: Python web framework
+- **Pandas**: Data manipulation and analysis
+- **NumPy**: Numerical computing
 - **Scikit-learn**: Machine learning (Cosine Similarity, LabelEncoder, StandardScaler)
 
 ### Frontend
 
-- **HTML5**: Struktur halaman web
-- **CSS3**: Styling dengan gradient dan animasi
-- **JavaScript**: Interaksi dan AJAX requests
+- **HTML5**: Web page structure
+- **CSS3**: Styling with gradients and animations
+- **JavaScript**: Interactions and AJAX requests
 
 ## 📊 Dataset
 
-Dataset `music_sentiment_dataset.csv` berisi informasi lagu dengan fitur:
+The `music_sentiment_dataset.csv` dataset contains song information with these features:
 
-- **User_ID**: ID pengguna
-- **User_Text**: Teks input pengguna
-- **Sentiment_Label**: Label sentimen (Happy, Sad, Relaxed, Motivated)
-- **Recommended_Song_ID**: ID lagu yang direkomendasikan
-- **Song_Name**: Nama lagu
-- **Artist**: Nama artis
-- **Genre**: Genre musik (Pop, Rock, Classical, Hip-Hop, dll)
-- **Tempo (BPM)**: Kecepatan lagu dalam Beats Per Minute
-- **Mood**: Mood lagu (Joyful, Melancholic, Soothing, Energetic, dll)
-- **Energy**: Level energi (High, Medium, Low)
-- **Danceability**: Level danceability (High, Medium, Low)
+- **User_ID**: User ID
+- **User_Text**: User input text
+- **Sentiment_Label**: Sentiment label (Happy, Sad, Relaxed, Motivated)
+- **Recommended_Song_ID**: ID of the recommended song
+- **Song_Name**: Song name
+- **Artist**: Artist name
+- **Genre**: Music genre (Pop, Rock, Classical, Hip-Hop, etc.)
+- **Tempo (BPM)**: Song speed in Beats Per Minute
+- **Mood**: Song mood (Joyful, Melancholic, Soothing, Energetic, etc.)
+- **Energy**: Energy level (High, Medium, Low)
+- **Danceability**: Danceability level (High, Medium, Low)
 
-## 🚀 Cara Menjalankan
+## 🚀 How to Run
 
 ### 1. Install Dependencies
 
@@ -51,37 +51,37 @@ Dataset `music_sentiment_dataset.csv` berisi informasi lagu dengan fitur:
 pip install -r requirements.txt
 ```
 
-### 2. Jalankan Aplikasi
+### 2. Run the Application
 
 ```powershell
 python app.py
 ```
 
-### 3. Buka Browser
+### 3. Open a Browser
 
-Buka browser dan akses:
+Open a browser and go to:
 
 ```
 http://127.0.0.1:5000
 ```
 
-## 📖 Cara Menggunakan
+## 📖 How to Use
 
-1. **Pilih Mood**: Pilih mood Anda saat ini (Happy, Sad, Relaxed, atau Motivated)
-2. **Pilih Level Energi**: Pilih level energi yang diinginkan (High, Medium, Low)
-3. **Klik "Dapatkan Rekomendasi"**: Sistem akan menampilkan 10 lagu yang sesuai dengan mood dan energi Anda
+1. **Choose a Mood**: Select your current mood (Happy, Sad, Relaxed, or Motivated)
+2. **Choose an Energy Level**: Select the energy level you want (High, Medium, Low)
+3. **Click "Dapatkan Rekomendasi" (Get Recommendations)**: The system displays 10 songs that match your mood and energy
 
-## 🎯 Metodologi Content-Based Filtering
+## 🎯 Content-Based Filtering Methodology
 
-### 1. Preprocessing Data
+### 1. Data Preprocessing
 
-- Menggunakan seluruh dataset (1000+ entries) untuk variasi rekomendasi
-- Encoding fitur kategorikal (Genre, Mood, Energy, Danceability) menggunakan LabelEncoder
-- Normalisasi tempo menggunakan StandardScaler
+- Uses the entire dataset (1000+ entries) for varied recommendations
+- Encodes categorical features (Genre, Mood, Energy, Danceability) with LabelEncoder
+- Normalizes tempo with StandardScaler
 
 ### 2. Feature Engineering
 
-- Membuat feature matrix dari fitur yang telah diencode:
+- Builds a feature matrix from the encoded features:
   - Genre_Encoded
   - Mood_Encoded
   - Energy_Encoded
@@ -90,50 +90,50 @@ http://127.0.0.1:5000
 
 ### 3. Similarity Calculation
 
-- Menghitung **Cosine Similarity** antara semua lagu berdasarkan feature matrix
-- Menghasilkan similarity matrix untuk menemukan lagu-lagu yang mirip
+- Calculates the **Cosine Similarity** between all songs based on the feature matrix
+- Produces a similarity matrix for finding similar songs
 
 ### 4. Recommendation Process
 
-- Filter lagu berdasarkan Sentiment_Label yang sesuai dengan mood pengguna
-- Filter tambahan berdasarkan level energi yang dipilih
-- Hapus duplikasi berdasarkan kombinasi Song_Name + Artist
-- Shuffle hasil untuk menambah variasi
-- Menghitung similarity score dengan random factor untuk variasi hasil
-- Mengurutkan lagu berdasarkan similarity score tertinggi
-- Mengembalikan 10 rekomendasi lagu unik
+- Filter songs by the Sentiment_Label that matches the user's mood
+- Apply an additional filter by the selected energy level
+- Remove duplicates based on the Song_Name + Artist combination
+- Shuffle the results to add variety
+- Calculate similarity scores with a random factor for varied results
+- Sort songs by the highest similarity score
+- Return 10 unique song recommendations
 
-## 📐 Formula Cosine Similarity
+## 📐 Cosine Similarity Formula
 
 ```
 similarity = (A · B) / (||A|| × ||B||)
 ```
 
-Dimana:
+Where:
 
-- A dan B adalah feature vectors dari dua lagu
-- A · B adalah dot product dari kedua vectors
-- ||A|| dan ||B|| adalah magnitude (panjang) dari vectors
+- A and B are the feature vectors of two songs
+- A · B is the dot product of the two vectors
+- ||A|| and ||B|| are the magnitudes (lengths) of the vectors
 
-## 🌟 Keunggulan Sistem
+## 🌟 System Strengths
 
-1. **Akurat**: Menggunakan multiple features untuk similarity calculation
-2. **Sederhana**: Hanya 2 input yang diperlukan (Mood & Energy)
-3. **Cepat**: Menggunakan pre-computed similarity matrix
-4. **User-Friendly**: Interface yang sangat mudah digunakan
-5. **No Duplicates**: Memastikan setiap lagu yang direkomendasikan unik
-6. **Varied Results**: Menggunakan random factor untuk hasil yang bervariasi setiap request
-7. **Scalable**: Mudah untuk menambah fitur atau dataset
+1. **Accurate**: Uses multiple features for the similarity calculation
+2. **Simple**: Only 2 inputs are required (Mood & Energy)
+3. **Fast**: Uses a pre-computed similarity matrix
+4. **User-Friendly**: Interface that is very easy to use
+5. **No Duplicates**: Ensures every recommended song is unique
+6. **Varied Results**: Uses a random factor so results vary on each request
+7. **Scalable**: Easy to extend with more features or data
 
-## 📁 Struktur Project
+## 📁 Project Structure
 
 ```
 project/
 │
 ├── app.py                      # Flask application (backend)
-├── music_sentiment_dataset.csv # Dataset lagu
+├── music_sentiment_dataset.csv # Song dataset
 ├── requirements.txt            # Python dependencies
-├── README.md                   # Dokumentasi
+├── README.md                   # Documentation
 │
 ├── templates/
 │   └── index.html             # HTML template
@@ -147,11 +147,11 @@ project/
 
 ### 1. GET `/`
 
-Menampilkan halaman utama dengan formulir input
+Displays the main page with the input form
 
 ### 2. POST `/recommend`
 
-Mendapatkan rekomendasi lagu
+Gets song recommendations
 
 **Request Body:**
 
@@ -185,7 +185,7 @@ Mendapatkan rekomendasi lagu
 
 ### 3. GET `/stats`
 
-Mendapatkan statistik dataset
+Gets dataset statistics
 
 **Response:**
 
@@ -215,9 +215,9 @@ Mendapatkan statistik dataset
 
 ## 🎓 Use Case
 
-Sistem ini cocok untuk:
+This system is suitable for:
 
-- 📱 Aplikasi streaming musik
+- 📱 Music streaming applications
 - 🎧 Playlist generator
 - 💡 Music therapy applications
 - 🎵 Personal music assistant
@@ -225,7 +225,7 @@ Sistem ini cocok untuk:
 
 ## 👨‍💻 Developer
 
-Dibuat untuk tugas **Sistem Pemberi Rekomendasi** - Semester 7 (2025)
+Built for the **Recommender Systems (Sistem Pemberi Rekomendasi)** course assignment, Semester 7 (2025)
 
 ## 📝 License
 
@@ -234,9 +234,9 @@ Educational purposes only.
 ## 🙏 Acknowledgments
 
 - Dataset: Music Sentiment Dataset
-- Method: Content-Based Filtering dengan Cosine Similarity
+- Method: Content-Based Filtering with Cosine Similarity
 - Framework: Flask, Scikit-learn
 
 ---
 
-**Selamat mencoba! 🎵✨**
+**Enjoy trying it out! 🎵✨**
