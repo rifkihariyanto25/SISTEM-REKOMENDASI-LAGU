@@ -229,7 +229,7 @@ Built for the **Recommender Systems (Sistem Pemberi Rekomendasi)** course assign
 
 ## 📝 License
 
-Educational purposes only.
+[MIT License](LICENSE). Copyright (c) 2026 Rifki Aditya Hariyanto. Keep this copyright notice when you copy or reuse the code. The license covers the source code only, not third-party data.
 
 ## 🙏 Acknowledgments
 
